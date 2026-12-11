@@ -31,11 +31,6 @@ jobs:
         run: flutter build apk --release --build-number=${{ github.run_number }}
       - name: Rinomina APK
         run: cp build/app/outputs/flutter-apk/app-release.apk PreventivoFacile-build-${{ github.run_number }}.apk
-      - name: Salva APK tra gli artefatti
-        uses: actions/upload-artifact@v4
-        with:
-          name: PreventivoFacile-apk
-          path: PreventivoFacile-build-${{ github.run_number }}.apk
       - name: Pubblica nella pagina Releases
         uses: softprops/action-gh-release@v2
         with:
